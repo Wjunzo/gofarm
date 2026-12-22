@@ -1,714 +1,529 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Go Farm – Fresh from the Source</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --black: #0a0a0a;
-      --black2: #111111;
-      --black3: #1a1a1a;
-      --gold: #c9a84c;
-      --gold-light: #e2c47a;
-      --gold-dim: #7a6030;
-      --offwhite: #e8e0cc;
-      --muted: #888070;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--black);
-      color: var(--offwhite);
-    }
-
-    /* NAV */
-    nav {
-      position: fixed; top: 0; width: 100%; z-index: 100;
-      background: rgba(10,10,10,0.97);
-      border-bottom: 1px solid var(--gold-dim);
-      padding: 1rem 2rem;
-      display: flex; justify-content: space-between; align-items: center;
-      backdrop-filter: blur(8px);
-    }
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      color: var(--offwhite);
-      letter-spacing: -0.5px;
-    }
-    .logo span { color: var(--gold); }
-    .nav-links a {
-      margin-left: 2rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-decoration: none;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-
-    /* HERO */
-    #hero {
-      min-height: 100vh;
-      display: flex; align-items: center;
-      padding: 6rem 2rem 3rem;
-      background: var(--black);
-      position: relative;
-    }
-    #hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 60% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-inner {
-      max-width: 1100px; margin: auto;
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 4rem; align-items: center;
-      position: relative;
-    }
-    .hero-tag {
-      font-size: 0.72rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 5vw, 4.5rem);
-      line-height: 1.08;
-      color: var(--offwhite);
-      margin-bottom: 1.5rem;
-    }
-    h1 em { color: var(--gold); font-style: normal; }
-    .hero-sub {
-      font-size: 1rem;
-      font-weight: 300;
-      line-height: 1.75;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-    }
-    .btn-main {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--black);
-      padding: 0.85rem 2.2rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: none; cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-    }
-    .btn-main:hover { background: var(--gold-light); color: var(--black); }
-    .btn-outline {
-      display: inline-block;
-      background: transparent;
-      color: var(--gold);
-      padding: 0.85rem 2.2rem;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1.5px solid var(--gold-dim);
-      margin-left: 1rem;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
-    }
-    .btn-outline:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--offwhite); }
-
-    /* HERO IMAGE GRID */
-    .hero-media {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 220px 220px;
-      gap: 6px;
-    }
-    .hero-media .img-block {
-      background: var(--black3);
-      overflow: hidden;
-      position: relative;
-      border: 1px solid #2a2a2a;
-    }
-    .hero-media .img-block img,
-    .hero-media .img-block video {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-media .img-block:first-child { grid-row: span 2; }
-    .img-label {
-      position: absolute; bottom: 8px; left: 10px;
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(0,0,0,0.7);
-      padding: 2px 8px;
-      border-left: 2px solid var(--gold);
-    }
-
-    /* CONTACT BAR */
-    .contact-bar {
-      background: var(--black3);
-      border-bottom: 1px solid var(--gold-dim);
-      color: var(--muted);
-      text-align: center;
-      padding: 0.9rem 2rem;
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
-    }
-    .contact-bar a {
-      color: var(--gold);
-      text-decoration: none;
-      margin: 0 1.5rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .contact-bar a:hover { color: var(--gold-light); }
-
-    /* SECTION GENERIC */
-    section { padding: 5rem 2rem; }
-    .section-inner { max-width: 1100px; margin: auto; }
-    .section-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.6rem;
-    }
-    h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 3vw, 2.8rem);
-      color: var(--offwhite);
-      margin-bottom: 1rem;
-    }
-
-    /* PRODUCTS */
-    #products { background: var(--black2); }
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5px;
-      margin-top: 3rem;
-      border: 1px solid #2a2a2a;
-    }
-    .product-card {
-      background: var(--black);
-      border: none;
-      overflow: hidden;
-      border-right: 1px solid #2a2a2a;
-      transition: background 0.3s;
-    }
-    .product-card:last-child { border-right: none; }
-    .product-card:hover { background: var(--black3); }
-    .product-card .card-img {
-      height: 200px;
-      background: #1c1c1c;
-      overflow: hidden;
-      position: relative;
-    }
-    .product-card .card-img::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
-    }
-    .product-card .card-img img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.5s;
-      filter: grayscale(20%);
-    }
-    .product-card:hover .card-img img { transform: scale(1.06); filter: grayscale(0%); }
-    .card-body-custom { padding: 1.4rem 1.4rem; }
-    .card-body-custom h4 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
-      color: var(--offwhite);
-      margin-bottom: 0.5rem;
-    }
-    .card-body-custom p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .card-gold-line {
-      width: 30px; height: 1px;
-      background: var(--gold);
-      margin-bottom: 0.8rem;
-    }
-
-    /* GALLERY */
-    #gallery { background: var(--black); }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 2.5rem;
-    }
-    .gallery-grid .g-item {
-      background: var(--black3);
-      overflow: hidden;
-      aspect-ratio: 1;
-      position: relative;
-    }
-    .gallery-grid .g-item img,
-    .gallery-grid .g-item video {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s;
-      filter: grayscale(15%);
-    }
-    .gallery-grid .g-item:hover img,
-    .gallery-grid .g-item:hover video { transform: scale(1.05); filter: grayscale(0%); }
-    .gallery-grid .g-item.wide { grid-column: span 2; aspect-ratio: 2/1; }
-    .g-tag {
-      position: absolute; top: 8px; left: 10px;
-      font-size: 0.58rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(0,0,0,0.75);
-      padding: 2px 8px;
-      border-left: 2px solid var(--gold);
-    }
-
-    /* MAP */
-    #location { background: var(--black2); }
-    .map-wrapper {
-      margin-top: 2rem;
-      border: 1px solid var(--gold-dim);
-      overflow: hidden;
-    }
-    .map-wrapper iframe {
-      width: 100%; height: 420px; border: none; display: block;
-      filter: grayscale(80%) invert(90%) contrast(90%);
-    }
-    .map-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 0.8rem;
-    }
-
-    /* ORDER FORM */
-    #order { background: var(--black); }
-    .order-card {
-      max-width: 620px;
-      background: var(--black2);
-      border: 1px solid #2a2a2a;
-      border-top: 2px solid var(--gold);
-      padding: 2.5rem;
-      margin-top: 2rem;
-    }
-    .order-card label {
-      display: block;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-weight: 500;
-      margin-bottom: 0.4rem;
-      margin-top: 1.2rem;
-      color: var(--gold);
-    }
-    .order-card input,
-    .order-card select,
-    .order-card textarea {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      background: var(--black3);
-      border: 1px solid #2a2a2a;
-      color: var(--offwhite);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.92rem;
-      outline: none;
-      transition: border 0.2s;
-    }
-    .order-card input::placeholder,
-    .order-card textarea::placeholder { color: #444; }
-    .order-card input:focus,
-    .order-card select:focus,
-    .order-card textarea:focus {
-      border-color: var(--gold-dim);
-      background: #151515;
-    }
-    .qty-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 1rem;
-    }
-    .form-msg {
-      display: none;
-      margin-top: 1rem;
-      padding: 0.8rem 1rem;
-      font-size: 0.88rem;
-    }
-    .form-msg.success { background: #0d1f0d; color: #6fcf6f; border: 1px solid #2a4a2a; }
-    .form-msg.error   { background: #1f0d0d; color: #cf6f6f; border: 1px solid #4a2a2a; }
-
-    /* FOOTER */
-    footer {
-      background: var(--black3);
-      border-top: 1px solid var(--gold-dim);
-      color: var(--muted);
-      text-align: center;
-      padding: 2.5rem 2rem;
-      font-size: 0.85rem;
-    }
-    footer a { color: var(--gold); text-decoration: none; transition: color 0.2s; }
-    footer a:hover { color: var(--gold-light); }
-
-    /* DIVIDER */
-    .gold-rule {
-      width: 50px; height: 1px;
-      background: var(--gold);
-      margin: 1rem 0 1.5rem;
-    }
-
-    /* HAMBURGER */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-      background: none;
-      border: none;
-    }
-    .hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--gold);
-      transition: all 0.3s;
-    }
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 57px;
-      left: 0; right: 0;
-      background: rgba(10,10,10,0.98);
-      border-bottom: 1px solid var(--gold-dim);
-      padding: 1rem 2rem;
-      z-index: 99;
-      flex-direction: column;
-      gap: 0;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      display: block;
-      padding: 0.9rem 0;
-      font-size: 1rem;
-      font-weight: 500;
-      text-decoration: none;
-      color: var(--offwhite);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-bottom: 1px solid #1a1a1a;
-      transition: color 0.2s;
-    }
-    .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover { color: var(--gold); }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      /* NAV */
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      nav { padding: 0.9rem 1.2rem; }
-
-      /* HERO */
-      #hero { padding: 5rem 1.2rem 2.5rem; }
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      h1 { font-size: 2.4rem; }
-      .hero-sub { font-size: 0.95rem; }
-      .btn-main, .btn-outline {
-        display: block;
-        text-align: center;
-        margin: 0.5rem 0;
-        width: 100%;
-      }
-      .btn-outline { margin-left: 0; }
-      .hero-media {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 160px 160px;
-      }
-
-      /* CONTACT BAR */
-      .contact-bar {
-        font-size: 0.8rem;
-        padding: 0.7rem 1rem;
-      }
-      .contact-bar a { margin: 0 0.6rem; }
-
-      /* SECTIONS */
-      section { padding: 3rem 1.2rem; }
-      h2 { font-size: 1.7rem; }
-
-      /* PRODUCTS */
-      .product-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-        border: 1px solid #2a2a2a;
-      }
-      .product-card { border-right: none; border-bottom: 1px solid #2a2a2a; }
-      .product-card:last-child { border-bottom: none; }
-
-      /* MAP */
-      .map-wrapper iframe { height: 280px; }
-
-      /* FORM */
-      .order-card { padding: 1.5rem 1rem; }
-      .qty-row { grid-template-columns: 1fr; gap: 0; }
-
-      /* FOOTER */
-      footer { padding: 2rem 1rem; font-size: 0.8rem; }
-      footer p { line-height: 1.8; }
-    }
-
-    @media (max-width: 400px) {
-      h1 { font-size: 2rem; }
-      .hero-media {
-        grid-template-columns: 1fr;
-        grid-template-rows: 200px 140px 140px;
-      }
-      .hero-media .img-block:first-child { grid-row: span 1; }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>DailyBite</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,600&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --void:#FFFFFF;--ash:#F2F6F3;--dust:#E3EBE6;--dirt:#CBD8D0;--mud:#A9BCB0;
+  --sand:#5F7A6A;--bone:#1F4A35;--cream:#123524;--off:#0F3D2A;
+  --red:#0F3D2A;--yeezy:#2F6B4C;--green:#1F5C40;--green-dim:#5F7A6A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);color:var(--cream);
+  font-family:'Nunito',system-ui,sans-serif;
+  font-size:15px;line-height:1.6;overflow-x:hidden;cursor:crosshair;
+}
+.closed-banner{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:#0F3D2A;color:#F2F6F3;
+  padding:10px 20px;text-align:center;
+  font-family:'Fraunces',Georgia,serif;font-size:0.75rem;font-weight:900;
+  letter-spacing:0.12em;text-transform:uppercase;
+  border-bottom:2px solid #2F6B4C;
+}
+.closed-banner span{color:#FFFFFF;margin-right:8px;}
+.closed-sub{
+  display:block;font-size:0.52rem;color:#A9BCB0;font-weight:300;
+  letter-spacing:0.18em;margin-top:3px;font-family:'Nunito',system-ui,sans-serif;
+}
+nav{
+  position:fixed;top:56px;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,0.97);border-bottom:1px solid var(--dirt);
+  padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:56px;
+}
+.logo{font-family:'Fraunces',Georgia,serif;font-size:1.35rem;letter-spacing:0.15em;color:var(--off);}
+.logo sup{font-size:0.45rem;color:var(--sand);vertical-align:super;letter-spacing:0.2em;}
+nav ul{list-style:none;display:flex;gap:2rem;align-items:center;}
+nav ul a{color:var(--sand);text-decoration:none;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;transition:color 0.15s;}
+nav ul a:hover{color:var(--off);}
+.nav-buy{background:var(--off);color:var(--void);padding:8px 20px;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:background 0.15s;opacity:0.4;pointer-events:none;}
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 40px 80px;
+  padding-top:112px;
+  position:relative;overflow:hidden;border-bottom:1px solid var(--dirt);
+}
+.hero-bg-text{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);
+  font-family:'Fraunces',Georgia,serif;font-weight:900;
+  font-size:clamp(7rem,20vw,20rem);color:transparent;
+  -webkit-text-stroke:1px var(--dirt);white-space:nowrap;
+  pointer-events:none;letter-spacing:-0.04em;user-select:none;opacity:0.5;
+}
+.hero-eyebrow{
+  font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--sand);margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--sand);}
+.hero h1{
+  font-family:'Fraunces',Georgia,serif;font-weight:900;
+  font-size:clamp(2.6rem,7vw,7.5rem);line-height:0.93;
+  letter-spacing:-0.03em;color:var(--off);max-width:880px;
+  margin-bottom:2rem;text-transform:uppercase;
+}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--yeezy);}
+.hero-sub{font-size:0.78rem;color:var(--sand);max-width:420px;line-height:1.8;margin-bottom:3rem;letter-spacing:0.04em;}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+.btn-p{
+  background:var(--off);color:var(--void);padding:16px 36px;
+  font-family:'Nunito',system-ui,sans-serif;font-size:0.68rem;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:pointer;
+  text-decoration:none;display:inline-block;transition:background 0.15s,transform 0.1s;
+  opacity:0.45;pointer-events:none;
+}
+.btn-p:hover{background:var(--yeezy);transform:translateY(-2px);}
+.btn-g{
+  background:transparent;color:var(--sand);padding:16px 36px;
+  font-family:'Nunito',system-ui,sans-serif;font-size:0.68rem;
+  letter-spacing:0.15em;text-transform:uppercase;border:1px solid var(--dirt);
+  cursor:pointer;text-decoration:none;display:inline-block;transition:color 0.15s,border-color 0.15s;
+}
+.btn-g:hover{color:var(--cream);border-color:var(--mud);}
+.hero-stats{
+  display:flex;gap:3rem;flex-wrap:wrap;
+  margin-top:5rem;padding-top:3rem;border-top:1px solid var(--dirt);
+}
+.stat-num{font-family:'Fraunces',Georgia,serif;font-size:3rem;color:var(--yeezy);line-height:1;margin-bottom:4px;}
+.stat-lbl{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sand);}
+.tape{
+  height:46px;background:var(--off);display:flex;align-items:center;
+  overflow:hidden;white-space:nowrap;
+  border-top:1px solid var(--dirt);border-bottom:1px solid var(--dirt);
+}
+.tape-inner{
+  display:inline-flex;gap:0;
+  animation:tape 20s linear infinite;
+  font-family:'Fraunces',Georgia,serif;font-size:1.1rem;letter-spacing:0.1em;color:var(--void);
+}
+@keyframes tape{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.tape-item{padding:0 2rem;}
+.tape-sep{opacity:0.25;}
+section{padding:120px 40px;border-bottom:1px solid var(--dirt);}
+.s-lbl{
+  font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--sand);margin-bottom:2rem;display:flex;align-items:center;gap:12px;
+}
+.s-lbl::before{content:'';display:block;width:22px;height:1px;background:var(--sand);}
+.s-ttl{
+  font-family:'Fraunces',Georgia,serif;font-weight:900;
+  font-size:clamp(2rem,5vw,5rem);line-height:0.93;
+  letter-spacing:-0.02em;text-transform:uppercase;color:var(--off);
+  max-width:780px;margin-bottom:1.5rem;
+}
+.s-sub{font-size:0.78rem;color:var(--sand);max-width:460px;line-height:1.8;margin-bottom:4rem;letter-spacing:0.02em;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--dirt);}
+@media(max-width:860px){.feat-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr;}}
+.feat{
+  padding:2.5rem 2rem;border-right:1px solid var(--dirt);
+  border-bottom:1px solid var(--dirt);transition:background 0.2s;
+}
+.feat:hover{background:var(--ash);}
+.feat-num{
+  font-family:'Fraunces',Georgia,serif;font-size:4rem;color:var(--dirt);
+  line-height:1;margin-bottom:1.25rem;transition:color 0.2s;
+}
+.feat:hover .feat-num{color:var(--mud);}
+.feat-ttl{
+  font-family:'Fraunces',Georgia,serif;font-size:0.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.04em;color:var(--bone);margin-bottom:0.6rem;
+}
+.feat-desc{font-size:0.75rem;color:var(--sand);line-height:1.7;}
+.demo{background:var(--ash);border:1px solid var(--dirt);padding:2px;max-width:880px;margin:0 auto;}
+.demo-inner{background:var(--void);padding:2rem;}
+.demo-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:1.5rem;border-bottom:1px solid var(--dirt);margin-bottom:2rem;flex-wrap:wrap;gap:1rem;
+}
+.demo-date{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sand);}
+.demo-strk{font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--yeezy);border:1px solid var(--yeezy);padding:4px 12px;}
+.demo-rings{display:flex;gap:2rem;align-items:center;flex-wrap:wrap;margin-bottom:2rem;}
+.ring-w{position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ring-w svg{position:absolute;inset:0;}
+.ring-in{text-align:center;z-index:1;}
+.ring-v{font-family:'Fraunces',Georgia,serif;font-size:1.4rem;color:var(--yeezy);line-height:1;}
+.ring-u{font-size:0.52rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sand);}
+.prog-s{flex:1;min-width:200px;}
+.prog-r{margin-bottom:14px;}
+.prog-l{display:flex;justify-content:space-between;font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sand);margin-bottom:6px;}
+.prog-t{height:3px;background:var(--dust);}
+.prog-f{height:100%;transition:width 0.8s cubic-bezier(.4,0,.2,1);}
+.meal-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--dirt);}
+.mc{
+  background:var(--ash);padding:1.25rem 1rem;
+  cursor:pointer;transition:background 0.15s;position:relative;
+}
+.mc:hover{background:var(--dust);}
+.mc.logged{background:#DCE9E0;}
+.mc.logged::after{
+  content:'LOGGED';position:absolute;top:10px;right:10px;
+  font-size:0.48rem;letter-spacing:0.2em;color:var(--green);
+  border:1px solid var(--green-dim);padding:2px 6px;
+}
+.mc-time{font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sand);margin-bottom:6px;}
+.mc-name{
+  font-family:'Fraunces',Georgia,serif;font-size:0.68rem;font-weight:700;
+  color:var(--bone);margin-bottom:10px;line-height:1.3;text-transform:uppercase;
+}
+.mc-nums{display:flex;gap:12px;}
+.mc-n{font-size:0.58rem;letter-spacing:0.06em;}
+.mc-n b{font-family:'Fraunces',Georgia,serif;font-size:1rem;color:var(--yeezy);margin-right:2px;font-weight:400;}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--dirt);}
+.testi{background:var(--ash);padding:2.5rem 2rem;transition:background 0.2s;}
+.testi:hover{background:var(--dust);}
+.testi-q{font-family:'Fraunces',Georgia,serif;font-size:3rem;color:var(--dirt);line-height:1;margin-bottom:1rem;}
+.testi-txt{font-size:0.78rem;color:var(--sand);line-height:1.8;font-style:italic;margin-bottom:1.5rem;}
+.testi-res{
+  font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--green);border:1px solid var(--green-dim);padding:5px 12px;display:inline-block;margin-bottom:1.5rem;
+}
+.testi-meta{display:flex;align-items:center;gap:12px;}
+.testi-av{
+  width:36px;height:36px;background:var(--dirt);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',Georgia,serif;font-size:1.1rem;color:var(--yeezy);flex-shrink:0;
+}
+.testi-nm{font-size:0.68rem;font-weight:700;color:var(--bone);letter-spacing:0.05em;text-transform:uppercase;}
+.testi-ct{font-size:0.58rem;color:var(--sand);letter-spacing:0.1em;text-transform:uppercase;}
+.price-wrap{max-width:660px;margin:0 auto;}
+.price-box{border:1px solid var(--yeezy);padding:4rem 3rem;position:relative;background:var(--ash);}
+.price-lbl{
+  position:absolute;top:-12px;left:36px;
+  background:var(--yeezy);color:#FFFFFF;
+  font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;padding:4px 14px;
+}
+.price-val{
+  font-family:'Fraunces',Georgia,serif;font-size:clamp(5rem,14vw,10rem);
+  color:var(--off);line-height:0.9;letter-spacing:-0.02em;margin-bottom:0.5rem;opacity:0.35;
+}
+.price-val sup{font-size:3rem;vertical-align:super;}
+.price-note{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;font-weight:700;}
+.price-closed-note{font-size:0.72rem;color:var(--sand);margin-bottom:3rem;line-height:1.7;}
+.price-list{list-style:none;margin-bottom:3rem;display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:520px){.price-list{grid-template-columns:1fr;}}
+.price-list li{
+  font-size:0.68rem;letter-spacing:0.04em;color:var(--sand);
+  padding:10px 0;border-bottom:1px solid var(--dirt);
+  display:flex;gap:10px;align-items:flex-start;
+}
+.price-list li::before{content:'—';color:var(--yeezy);flex-shrink:0;}
+.guarantee{
+  margin-top:2rem;display:flex;align-items:center;gap:10px;
+  font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--green);padding:14px 0;border-top:1px solid var(--dirt);
+}
+.guarantee::before{content:'✓';font-size:0.9rem;}
+.faq-wrap{max-width:740px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--dirt);}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:2rem 0;cursor:pointer;gap:2rem;
+  font-family:'Fraunces',Georgia,serif;font-size:0.75rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.02em;color:var(--bone);transition:color 0.15s;
+}
+.faq-q:hover{color:var(--off);}
+.faq-plus{font-family:'Fraunces',Georgia,serif;font-size:1.5rem;color:var(--sand);flex-shrink:0;transition:transform 0.3s;line-height:1;}
+.faq-plus.open{transform:rotate(45deg);color:var(--yeezy);}
+.faq-a{font-size:0.76rem;color:var(--sand);max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;line-height:1.8;letter-spacing:0.02em;}
+.faq-a.open{max-height:280px;padding-bottom:2rem;}
+footer{
+  padding:4rem 40px;border-top:1px solid var(--dirt);
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:2rem;
+}
+.ftr-brand{font-family:'Fraunces',Georgia,serif;font-size:1.8rem;letter-spacing:0.1em;color:var(--off);}
+.ftr-by{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sand);margin-top:4px;}
+.ftr-links{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;}
+.ftr-links a{font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sand);text-decoration:none;transition:color 0.15s;}
+.ftr-links a:hover{color:var(--off);}
+.ftr-copy{font-size:0.58rem;letter-spacing:0.08em;color:var(--sand);}
+.wa{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  width:50px;height:50px;background:#0F3D2A;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;transition:transform 0.2s;
+}
+.wa:hover{transform:scale(1.08);}
+.wa svg{width:26px;height:26px;fill:white;}
+@keyframes fi{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{animation:fi 0.7s ease both 0.1s;}
+.hero h1{animation:fi 0.8s ease both 0.2s;}
+.hero-sub{animation:fi 0.8s ease both 0.35s;}
+.hero-actions{animation:fi 0.8s ease both 0.5s;}
+@media(max-width:640px){
+  nav ul{display:none;}
+  section{padding:80px 20px;}
+  .hero{padding:0 20px 60px;padding-top:112px;}
+  footer{padding:3rem 20px;}
+  .price-box{padding:2.5rem 1.5rem;}
+}
+</style>
+<style>
+/* Phone-only layout: one app-like column on every screen */
+html{background:#CBD8D0;scroll-padding-top:64px;}
+body{max-width:430px;margin:0 auto;min-height:100vh;cursor:auto;overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+.closed-banner{position:static;padding:10px 16px;font-size:0.65rem;}
+nav,footer{padding-left:20px;padding-right:20px;}
+nav{position:sticky;top:0;justify-content:center;}
+nav ul{display:flex;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:150;
+  justify-content:space-around;gap:0;background:#FFFFFF;border-top:1px solid var(--dirt);padding:10px 8px calc(10px + env(safe-area-inset-bottom));}
+nav ul li{flex:1;text-align:center;}
+nav ul a{display:block;padding:12px 0;font-size:0.65rem;}
+.nav-buy{border-radius:999px;padding:12px 0;}
+.hero{min-height:0;padding:40px 20px;justify-content:flex-start;}
+.hero-bg-text{display:none;}
+.hero h1{font-size:2.8rem;}
+.hero-sub{margin-bottom:2rem;}
+.hero-actions{flex-direction:column;align-items:stretch;}
+.btn-p,.btn-g{text-align:center;border-radius:14px;padding:18px 20px;}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2rem;padding-top:2rem;}
+.hero-stats>div{background:var(--ash);border-radius:16px;padding:16px;}
+section{padding:56px 20px;}
+.s-ttl{font-size:2rem;}
+.s-sub{margin-bottom:2rem;}
+.feat-grid{grid-template-columns:1fr;gap:12px;border:0;}
+.feat{border:1px solid var(--dirt);border-radius:18px;padding:1.5rem;}
+.feat-num{font-size:2.5rem;margin-bottom:0.5rem;}
+.demo{border-radius:28px;padding:1px;overflow:hidden;}
+.demo-inner{padding:1.25rem;border-radius:27px;}
+.demo-rings{flex-direction:column;align-items:stretch;}
+.ring-w{align-self:center;width:140px;height:140px;}
+.ring-w svg{width:140px;height:140px;}
+.ring-v{font-size:2rem;}
+.meal-list{grid-template-columns:1fr;gap:10px;background:none;}
+.mc{border-radius:16px;}
+.testi-grid{display:flex;gap:12px;background:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;}
+.testi{flex:0 0 85%;scroll-snap-align:start;border-radius:20px;padding:1.75rem 1.5rem;}
+.price-box{padding:2.5rem 1.25rem;border-radius:24px;}
+.price-val{font-size:6rem;}
+.price-list{grid-template-columns:1fr;}
+.faq-q{padding:1.4rem 0;gap:1rem;}
+.faq-a.open{max-height:400px;}
+footer{flex-direction:column;}
+.wa{border-radius:50%;bottom:calc(84px + env(safe-area-inset-bottom));right:max(16px,calc(50% - 199px));}
+</style>
+<style>
+/* Type: Fraunces (serif) for headings and numbers, Nunito (rounded sans) for text */
+.hero h1,.s-ttl{text-transform:none;letter-spacing:-0.01em;line-height:1.05;font-weight:700;}
+.hero h1{font-size:3.4rem;}
+.s-ttl{font-size:2.35rem;}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--yeezy);-webkit-text-stroke:0;}
+.logo{text-transform:none;letter-spacing:0;font-weight:700;font-size:1.5rem;}
+.feat-ttl,.faq-q,.mc-name{text-transform:none;letter-spacing:0;}
+.feat-ttl{font-size:1.1rem;}.faq-q{font-size:1rem;}.mc-name{font-size:0.95rem;}
+.hero-sub,.s-sub,.testi-txt,.faq-a{font-size:0.95rem;letter-spacing:0;}
+.feat-desc,.price-closed-note,.price-list li{font-size:0.88rem;letter-spacing:0;}
+.hero-eyebrow,.s-lbl,.stat-lbl,.btn-p,.btn-g,nav ul a,.nav-buy{letter-spacing:0.08em;font-weight:700;}
+.hero-eyebrow,.s-lbl{font-size:0.7rem;}
+.btn-p,.btn-g{font-size:0.75rem;}
+</style>
 </head>
 <body>
 
-<!-- NAV -->
+<!-- TEMPORARY CLOSURE BANNER -->
+<div class="closed-banner">
+  <span>⚠</span> TEMPORARILY CLOSED — THIS WEBSITE WAS A UNI PROJECT
+  <span class="closed-sub">Not currently accepting payments · For queries, WhatsApp Samriddhi</span>
+</div>
+
 <nav>
-  <div class="logo">Go <span>Farm</span></div>
-  <div class="nav-links">
-    <a href="#products">Products</a>
-    <a href="#location">Location</a>
-    <a href="#order">Order</a>
-  </div>
-  <button class="hamburger" id="menuBtn" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="logo">DailyBite </div>
+  <ul>
+    <li><a href="#features">System</a></li>
+    <li><a href="#pricing">Access</a></li>
+    <li><a href="#faq">Info</a></li>
+    <li><a href="#pricing" class="nav-buy">Closed</a></li>
+  </ul>
 </nav>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#products" onclick="closeMenu()">Products</a>
-  <a href="#location" onclick="closeMenu()">Location</a>
-  <a href="#order" onclick="closeMenu()">Order</a>
+<section class="hero" id="home">
+  <div class="hero-bg-text">PROTEIN</div>
+  <div class="hero-eyebrow">Samriddhi Dwivedi — Nutrition System 001</div>
+  <h1>Stop<br>Missing<br><em>Protein.</em></h1>
+  <p class="hero-sub">An India-first vegetarian tracker built around how Indians actually eat. Dal. Paneer. Soya. Katoris. No approximations. No excuses.</p>
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-p">Currently Closed</a>
+    <a href="#features" class="btn-g">See The System</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">200+</div><div class="stat-lbl">Students In Mind</div></div>
+    <div><div class="stat-num">40+</div><div class="stat-lbl">Indian Foods</div></div>
+    <div><div class="stat-num">7</div><div class="stat-lbl">Day Refund</div></div>
+    <div><div class="stat-num">1×</div><div class="stat-lbl">Payment</div></div>
+  </div>
+</section>
+
+<div class="tape">
+  <div class="tape-inner">
+    <span class="tape-item">DailyBite</span><span class="tape-sep">///</span>
+    <span class="tape-item">HIT YOUR PROTEIN GOALS</span><span class="tape-sep">///</span>
+    <span class="tape-item">BUILT FOR INDIA</span><span class="tape-sep">///</span>
+    <span class="tape-item">SAMRIDDHI DWIVEDI</span><span class="tape-sep">///</span>
+    <span class="tape-item">UNI PROJECT 2026</span><span class="tape-sep">///</span>
+    <span class="tape-item">DailyBite</span><span class="tape-sep">///</span>
+    <span class="tape-item">HIT YOUR PROTEIN GOALS</span><span class="tape-sep">///</span>
+    <span class="tape-item">BUILT FOR INDIA</span><span class="tape-sep">///</span>
+    <span class="tape-item">SAMRIDDHI DWIVEDI</span><span class="tape-sep">///</span>
+    <span class="tape-item">UNI PROJECT 2026</span><span class="tape-sep">///</span>
+  </div>
 </div>
 
-<!-- CONTACT BAR -->
-<div class="contact-bar" style="margin-top:60px;">
-  📞 <a href="tel:9360904600">9360904600</a>
-  &nbsp;|&nbsp;
-  ✉️ <a href="/cdn-cgi/l/email-protection#b6c5c1d7c4dfc2ddc5848785f6d1dbd7dfda98d5d9db"><span class="__cf_email__" data-cfemail="7a090d1b08130e1109484b493a1d171b131654191517">[email&#160;protected]</span></a>
-</div>
+<section id="features">
+  <div class="s-lbl">The System</div>
+  <h2 class="s-ttl">Six tools.<br>One goal.</h2>
+  <p class="s-sub">Everything stripped back to what works. No bloat. No distractions. Just your targets and how you're tracking against them.</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-num">01</div><div class="feat-ttl">Indian Food Database</div><div class="feat-desc">40+ foods in katoris and pieces. Moong dal. Soya chunks. Paneer. The stuff you actually eat.</div></div>
+    <div class="feat"><div class="feat-num">02</div><div class="feat-ttl">Smart Targets</div><div class="feat-desc">Your TDEE and protein goal from body stats and goal. Fat loss. Muscle gain. Maintenance.</div></div>
+    <div class="feat"><div class="feat-num">03</div><div class="feat-ttl">Daily Calorie Ring</div><div class="feat-desc">One ring. Calories, protein, carbs, fat. Current vs target. Everything at a glance.</div></div>
+    <div class="feat"><div class="feat-num">04</div><div class="feat-ttl">6-Meal Planning</div><div class="feat-desc">Breakfast to post-dinner. All six meals laid out. Tap to log. Nothing to figure out.</div></div>
+    <div class="feat"><div class="feat-num">05</div><div class="feat-ttl">Fitness Plan</div><div class="feat-desc">Mon–Sun workout cards. Sets and reps. Adapts to fat loss or muscle gain automatically.</div></div>
+    <div class="feat"><div class="feat-num">06</div><div class="feat-ttl">Streak Tracking</div><div class="feat-desc">Days you hit protein in a row. The one number that tells you if the plan is working.</div></div>
+  </div>
+</section>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div>
-      <div class="hero-tag">Poultry Farm · Fresh Produce</div>
-      <h1>Farm Fresh.<br/><em>Every Day.</em></h1>
-      <p class="hero-sub">
-        Go Farm brings you the freshest eggs, murge, and mugiyan — directly from our farm to your table. No middlemen, no compromise.
-      </p>
-      <a href="#order" class="btn-main">Share Your Requirement</a>
-      <a href="#location" class="btn-outline">Find Us</a>
-    </div>
-    <div class="hero-media">
-      <!-- TALL IMAGE LEFT -->
-      <div class="img-block">
-        <!--
-          ════════════════════════════════════════════════
-          📸 IMAGE SLOT 1 — Hero main (tall)
-          Replace: src="image1.jpg"
-          Use a photo of: your farm / chickens / overall view
-          Recommended size: 400×500px or taller
-          ════════════════════════════════════════════════
-        -->
-        <img src="image1.jpg" alt="Go Farm – Our Chickens" onerror="this.style.display='none';this.parentNode.style.background='#d9c5a0'"/>
-        <span class="img-label">Our Farm</span>
+<section style="padding-top:0;border-bottom:1px solid var(--dirt);">
+  <div class="s-lbl">Live Preview</div>
+  <h2 class="s-ttl">This is<br>the dashboard.</h2>
+  <p class="s-sub">Tap a meal card to log it.</p>
+  <div class="demo">
+    <div class="demo-inner">
+      <div class="demo-hdr">
+        <div class="demo-date">Today — Tracking Day 12</div>
+        <div class="demo-strk">4 Day Streak</div>
       </div>
-      <!-- TOP RIGHT IMAGE -->
-      <div class="img-block">
-        <!--
-          ════════════════════════════════════════════════
-          📸 IMAGE SLOT 2 — Top right
-          Replace: src="image2.jpg"
-          Use a photo of: fresh eggs / egg tray
-          Recommended size: 400×250px
-          ════════════════════════════════════════════════
-        -->
-        <img src="image2.jpg" alt="Fresh Eggs" onerror="this.style.display='none';this.parentNode.style.background='#c8a87a'"/>
-        <span class="img-label">Eggs</span>
+      <div class="demo-rings">
+        <div class="ring-w">
+          <svg viewBox="0 0 88 88" width="88" height="88">
+            <circle cx="44" cy="44" r="38" fill="none" stroke="#E3EBE6" stroke-width="8"/>
+            <circle cx="44" cy="44" r="38" fill="none" stroke="#2F6B4C" stroke-width="8"
+              stroke-dasharray="238.76" stroke-dashoffset="72" stroke-linecap="butt"
+              transform="rotate(-90 44 44)"/>
+          </svg>
+          <div class="ring-in"><div class="ring-v" id="cc">1380</div><div class="ring-u">/ 1800 kcal</div></div>
+        </div>
+        <div class="prog-s">
+          <div class="prog-r"><div class="prog-l"><span>Protein</span><span id="pv">68 / 95g</span></div><div class="prog-t"><div class="prog-f" id="pb" style="width:72%;background:var(--yeezy);"></div></div></div>
+          <div class="prog-r"><div class="prog-l"><span>Carbs</span><span>142 / 200g</span></div><div class="prog-t"><div class="prog-f" style="width:71%;background:var(--sand);"></div></div></div>
+          <div class="prog-r"><div class="prog-l"><span>Fat</span><span>38 / 60g</span></div><div class="prog-t"><div class="prog-f" style="width:63%;background:var(--mud);"></div></div></div>
+        </div>
       </div>
-      <!-- BOTTOM RIGHT VIDEO -->
-      <div class="img-block">
-        <!--
-          ════════════════════════════════════════════════
-          🎥 VIDEO SLOT — Bottom right
-          Replace: src="video1.mp4"
-          Use a short video of: chickens / farm / packing eggs
-          Format: .mp4 recommended
-          ════════════════════════════════════════════════
-        -->
-        <video src="video1.mp4" autoplay muted loop playsinline onerror="this.style.display='none';this.parentNode.style.background='#b89060'"></video>
-        <span class="img-label">Farm Video</span>
+      <div class="meal-list" id="mg">
+        <div class="mc" onclick="log(this,280,18)"><div class="mc-time">Breakfast</div><div class="mc-name">Moong Dal Chilla + Curd</div><div class="mc-nums"><div class="mc-n"><b>280</b>kcal</div><div class="mc-n"><b>18</b>g prot</div></div></div>
+        <div class="mc" onclick="log(this,120,8)"><div class="mc-time">Mid-Morning</div><div class="mc-name">Toned Milk (1 glass)</div><div class="mc-nums"><div class="mc-n"><b>120</b>kcal</div><div class="mc-n"><b>8</b>g prot</div></div></div>
+        <div class="mc" onclick="log(this,420,22)"><div class="mc-time">Lunch</div><div class="mc-name">Rajma + 2 Roti + Salad</div><div class="mc-nums"><div class="mc-n"><b>420</b>kcal</div><div class="mc-n"><b>22</b>g prot</div></div></div>
+        <div class="mc" onclick="log(this,180,12)"><div class="mc-time">Snack</div><div class="mc-name">Greek Yogurt + Almonds</div><div class="mc-nums"><div class="mc-n"><b>180</b>kcal</div><div class="mc-n"><b>12</b>g prot</div></div></div>
+        <div class="mc" onclick="log(this,380,20)"><div class="mc-time">Dinner</div><div class="mc-name">Paneer Bhurji + Roti</div><div class="mc-nums"><div class="mc-n"><b>380</b>kcal</div><div class="mc-n"><b>20</b>g prot</div></div></div>
+        <div class="mc" onclick="log(this,140,15)"><div class="mc-time">Post-Dinner</div><div class="mc-name">Soya Chunks (1 katori)</div><div class="mc-nums"><div class="mc-n"><b>140</b>kcal</div><div class="mc-n"><b>15</b>g prot</div></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section id="products">
-  <div class="section-inner">
-    <div class="section-label">What We Offer</div>
-    <h2>Our Products</h2>
-    <div class="product-grid">
-
-      <div class="product-card">
-        <div class="card-img">
-          <video src="murge.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
-        </div>
-        <div class="card-body-custom">
-          <div class="card-gold-line"></div>
-          <h4>Murge (Chicken)</h4>
-          <p>Farm-raised broiler and country chickens. Fresh, clean, and ready for your kitchen.</p>
-        </div>
-      </div>
-
-      <div class="product-card">
-        <div class="card-img">
-          <video src="mugiyan.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
-        </div>
-        <div class="card-body-custom">
-          <div class="card-gold-line"></div>
-          <h4>Mugiyan</h4>
-          <p>Free-range mugiyan, freshly sourced from our farm. Healthy and naturally grown.</p>
-        </div>
-      </div>
-
+<section id="results">
+  <div class="s-lbl">Examples</div>
+  <h2 class="s-ttl">Sample<br>stories.</h2>
+  <p class="s-sub">Illustrative examples only. These are not real customers or real results.</p>
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="testi-q">"</div>
+      <p class="testi-txt">Before this I had zero idea how much protein I was eating. Seeing dal counted in katoris makes it clear what I am getting.</p>
+      <div class="testi-res">Example goal: 98g protein a day</div>
+      <div class="testi-meta"><div class="testi-av">S</div><div><div class="testi-nm">Sample User 1</div><div class="testi-ct">Illustrative</div></div></div>
+    </div>
+    <div class="testi">
+      <div class="testi-q">"</div>
+      <p class="testi-txt">I'm vegetarian and every other app made me feel like protein was impossible. This works with my diet, not against it.</p>
+      <div class="testi-res">Example goal: Fat loss</div>
+      <div class="testi-meta"><div class="testi-av">S</div><div><div class="testi-nm">Sample User 2</div><div class="testi-ct">Illustrative</div></div></div>
+    </div>
+    <div class="testi">
+      <div class="testi-q">"</div>
+      <p class="testi-txt">The meal plan and the tracker together make it easy to keep a streak going.</p>
+      <div class="testi-res">Example goal: Muscle gain</div>
+      <div class="testi-meta"><div class="testi-av">S</div><div><div class="testi-nm">Sample User 3</div><div class="testi-ct">Illustrative</div></div></div>
     </div>
   </div>
 </section>
 
-
-
-<!-- LOCATION -->
-<section id="location">
-  <div class="section-inner">
-    <div class="section-label">Find Us</div>
-    <h2>Our Location</h2>
-    <p style="color:var(--muted);font-size:0.95rem;margin-bottom:0.5rem;">Visit us at the farm or call ahead for bulk orders.</p>
-    <div class="map-wrapper">
-      <!--
-        ════════════════════════════════════════════════════════════
-        🗺️ GOOGLE MAPS EMBED — HOW TO REPLACE:
-
-        1. Go to Google Maps → search your farm location
-        2. Click "Share" → "Embed a map"
-        3. Copy the entire <iframe ...></iframe> code shown
-        4. Paste it RIGHT BELOW replacing the iframe already here
-
-        The src="https://maps.google.com/..." line below is a
-        placeholder — replace the full iframe tag.
-        ════════════════════════════════════════════════════════════
-      -->
-      <iframe
-        src="https://maps.google.com/maps?q=Lucknow,Uttar+Pradesh,India&output=embed"
-        allowfullscreen
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="Go Farm Location">
-      </iframe>
-    </div>
-    <p class="map-note">📍 Lucknow, Uttar Pradesh · Call <a href="tel:9360904600" style="color:var(--gold);">9360904600</a> for directions</p>
-  </div>
-</section>
-
-<!-- ORDER / REQUIREMENT FORM -->
-<section id="order">
-  <div class="section-inner">
-    <div class="section-label">Place a Requirement</div>
-    <h2>Share Your Requirement</h2>
-    <p style="color:var(--muted);font-size:0.95rem;">Tell us what you need — we'll get back to you directly.</p>
-
-    <div class="order-card">
-      <div data-fs-success style="display:none" class="form-msg success">
-        ✅ Your requirement has been sent! We'll call you back soon.
-      </div>
-      <div data-fs-error style="display:none" class="form-msg error"></div>
-
-      <form id="orderForm">
-        <label>Your Name</label>
-        <input type="text" name="name" placeholder="e.g. Ramesh Kumar" required data-fs-field />
-        <span data-fs-error="name" style="color:#cf6f6f;font-size:0.8rem;"></span>
-
-        <label>Phone Number</label>
-        <input type="tel" name="phone" placeholder="e.g. 9876543210" required data-fs-field/>
-
-        <span data-fs-error="phone" style="color:#cf6f6f;font-size:0.8rem;"></span>
-
-        <label>Requirement Quantity</label>
-        <div class="qty-row">
-          <div>
-            <label style="margin-top:0;">Eggs (pieces)</label>
-            <input type="number" name="eggs" placeholder="0" min="0" data-fs-field />
-          </div>
-          <div>
-            <label style="margin-top:0;">Murge (kg/nos)</label>
-            <input type="number" name="murge" placeholder="0" min="0" data-fs-field />
-          </div>
-          <div>
-            <label style="margin-top:0;">Mugiyan (nos)</label>
-            <input type="number" name="mugiyan" placeholder="0" min="0" data-fs-field />
-          </div>
-        </div>
-
-        <label>Additional Note (optional)</label>
-        <textarea name="note" rows="3" placeholder="Any special requirement, delivery preference, etc." data-fs-field></textarea>
-
-        <!-- Hidden field so Formspree email shows subject clearly -->
-        <input type="hidden" name="_subject" value="Go Farm – New Customer Requirement" />
-
-        <button type="submit" class="btn-main" style="margin-top:1.5rem;width:100%;" data-fs-submit-btn>
-          Send Requirement →
-        </button>
-      </form>
+<section id="pricing">
+  <div class="s-lbl">Access</div>
+  <h2 class="s-ttl">Temporarily<br>Closed.</h2>
+  <p class="s-sub">This was a university project. Payments are not currently being accepted. You can still browse the full system below.</p>
+  <div class="price-wrap">
+    <div class="price-box">
+      <div class="price-lbl">Uni Project — Closed</div>
+      <div class="price-val"><sup>₹</sup>180</div>
+      <div class="price-note">⚠ Temporarily closed — not accepting payments</div>
+      <p class="price-closed-note">This website was built as a university project by Samriddhi Dwivedi. The tracker concept, food database, and dashboard shown here were designed as part of the project. Payments are disabled. If you have questions, reach out on WhatsApp.</p>
+      <ul class="price-list">
+        <li>Full dashboard + meal logging</li>
+        <li>40+ Indian food database</li>
+        <li>Custom TDEE + protein targets</li>
+        <li>Personalised fitness plan</li>
+        <li>Daily calorie ring</li>
+        <li>Streak tracker</li>
+        <li>WhatsApp support</li>
+        <li>All future updates</li>
+      </ul>
+      <a href="https://wa.me/916200177584" class="btn-p" style="display:block;text-align:center;width:100%;opacity:1;pointer-events:auto;background:#0F3D2A;cursor:pointer;">Contact on WhatsApp →</a>
+      <div class="guarantee">This was a university project — for educational purposes only</div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<section id="faq">
+  <div class="s-lbl">Questions</div>
+  <h2 class="s-ttl">Everything<br>you need<br>to know.</h2>
+  <div class="faq-wrap">
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">Is this a real product I can buy?<span class="faq-plus">+</span></div><div class="faq-a">This website was built as a university project by Samriddhi Dwivedi. Payments are currently not being accepted. The tracker design and system shown here are part of the project concept.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">How do I get access after paying?<span class="faq-plus">+</span></div><div class="faq-a">Currently closed. If this reopens, you would pay by UPI (Google Pay or PhonePe), send your payment screenshot to Samriddhi on WhatsApp and receive onboarding instructions and dashboard access within minutes.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">Is this one-time or a subscription?<span class="faq-plus">+</span></div><div class="faq-a">The concept was one-time only — ₹180 for lifetime access including all future updates. No renewals.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">Is it fully vegetarian?<span class="faq-plus">+</span></div><div class="faq-a">Yes. DailyBite is a vegetarian protein tracker, built around foods such as dal, rajma, paneer and soya chunks.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">What's the refund policy?<span class="faq-plus">+</span></div><div class="faq-a">7-day full refund, no questions. If it's not working for you in the first week, message Samriddhi on WhatsApp and you'll be refunded.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">Can I change my goal later?<span class="faq-plus">+</span></div><div class="faq-a">Yes. In profile settings you can switch between fat loss, muscle gain, and maintenance anytime. Targets recalculate automatically.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">What if a food I eat isn't in the database?<span class="faq-plus">+</span></div><div class="faq-a">Message Samriddhi on WhatsApp with the food name. It gets added within 24 hours.</div></div>
+  </div>
+</section>
+
 <footer>
-  <p style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);margin-bottom:0.8rem;">Go Farm</p>
-  <p>📞 <a href="tel:9360904600">9360904600</a> &nbsp;|&nbsp; ✉️ <a href="/cdn-cgi/l/email-protection#8ffcf8eefde6fbe4fcbdbebccfe8e2eee6e3a1ece0e2"><span class="__cf_email__" data-cfemail="9be8ecfae9f2eff0e8a9aaa8dbfcf6faf2f7b5f8f4f6">[email&#160;protected]</span></a></p>
-  <p style="margin-top:0.8rem;font-size:0.78rem;color:#555;">Lucknow, Uttar Pradesh · Fresh Poultry Produce</p>
-  <p style="margin-top:0.5rem;font-size:0.75rem;color:#444;">© 2025 Go Farm. All rights reserved.</p>
+  <div>
+    <div class="ftr-brand">DailyBite</div>
+    <div class="ftr-by">By Samriddhi Dwivedi · Uni Project</div>
+  </div>
+  <div class="ftr-links">
+    <a href="#features">System</a>
+    <a href="https://instagram.com" target="_blank">Instagram</a>
+    <a href="https://wa.me/916200177584" target="_blank">WhatsApp</a>
+  </div>
+  <div class="ftr-copy">© 2026 DailyBite · University Project</div>
 </footer>
 
+<a href="https://wa.me/916200177584" class="wa" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
 <script>
-  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-  formspree('initForm', { formElement: '#orderForm', formId: 'xaqlropo' });
+let tC=1380,tP=68;
+const L=new Set();
+function log(c,cal,pro){
+  const i=Array.from(c.parentNode.children).indexOf(c);
+  if(L.has(i))return;L.add(i);
+  c.classList.add('logged');tC+=cal;tP+=pro;
+  document.getElementById('cc').textContent=tC;
+  const p=Math.min(100,Math.round((tP/95)*100));
+  document.getElementById('pb').style.width=p+'%';
+  document.getElementById('pv').textContent=tP+' / 95g';
+}
+function faq(el){
+  const a=el.nextElementSibling,plus=el.querySelector('.faq-plus'),open=a.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(x=>{x.classList.remove('open');x.previousElementSibling.querySelector('.faq-plus').classList.remove('open');});
+  if(!open){a.classList.add('open');plus.classList.add('open');}
+}
 </script>
-<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
-<script>
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-  function closeMenu() { mobileMenu.classList.remove('open'); }
-</script>
+</body>
+</html>
